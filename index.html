@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(#ffffff,#ffe8f2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+}
+
+
+/* Floating hearts background */
+
+.heart{
+    position:absolute;
+    color:#ff8fb8;
+    font-size:25px;
+    animation:float 8s infinite linear;
+    opacity:.6;
+}
+
+
+@keyframes float{
+
+    0%{
+        transform:translateY(100vh) scale(.5);
+    }
+
+    100%{
+        transform:translateY(-20vh) scale(1.2);
+    }
+
+}
+
+
+
+/* Scene 1 */
+
+#scene1{
+    text-align:center;
+}
+
+
+.intro-text{
+    color:#e75480;
+    font-size:28px;
+    margin-bottom:30px;
+    font-family:'Dancing Script',cursive;
+}
+
+
+
+.envelope{
+
+    width:260px;
+    height:170px;
+    background:#ff9fbd;
+    position:relative;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+    transition:.5s;
+
+}
+
+
+.envelope:hover{
+    transform:translateY(-10px);
+}
+
+
+
+.envelope:before{
+
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-top:90px solid #ffb6cc;
+
+}
+
+
+.seal{
+
+    position:absolute;
+    top:65px;
+    left:105px;
+    width:50px;
+    height:50px;
+    background:#ff4f8b;
+    border-radius:50%;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+
+}
+
+
+
+/* Scene 2 */
+
+#scene2{
+    display:none;
+    width:100%;
+    text-align:center;
+}
+
+
+
+.letter{
+
+    background:#fff8ef;
+    width:420px;
+    min-height:350px;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    border:3px solid #ffc1d8;
+
+}
+
+
+.message{
+
+    font-family:'Dancing Script',cursive;
+    font-size:32px;
+    color:#d94f82;
+    line-height:1.5;
+
+}
+
+
+
+/* Floating heart reveal */
+
+.big-heart{
+
+    font-size:70px;
+    animation:heartFloat 3s forwards;
+}
+
+
+
+@keyframes heartFloat{
+
+    0%{
+        transform:translateY(100px);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-250px);
+        opacity:0;
+    }
+
+}
+
+
+
+/* Teddy bears */
+
+.bear{
+
+    position:absolute;
+    font-size:100px;
+    bottom:170px;
+    animation:bounce 2s infinite;
+}
+
+
+.left{
+    left:120px;
+}
+
+
+.right{
+    right:120px;
+}
+
+
+
+@keyframes bounce{
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+}
+
+
+
+/* Middle heart */
+
+.middle-heart{
+
+    font-size:50px;
+    animation:pulse 1.5s infinite;
+}
+
+
+
+@keyframes pulse{
+
+    50%{
+        transform:scale(1.2);
+    }
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- Floating hearts -->
+
+<div class="heart" style="left:10%;animation-delay:0s;">♡</div>
+<div class="heart" style="left:30%;animation-delay:2s;">♡</div>
+<div class="heart" style="left:50%;animation-delay:4s;">♡</div>
+<div class="heart" style="left:70%;animation-delay:1s;">♡</div>
+<div class="heart" style="left:90%;animation-delay:3s;">♡</div>
+
+
+
+<!-- Scene 1 -->
+
+<div id="scene1">
+
+<h1 class="intro-text">
+Open this only if you trust me ❤️
+</h1>
+
+
+<div class="envelope" onclick="openLetter()">
+
+<div class="seal">
+♥
+</div>
+
+</div>
+
+
+<p style="margin-top:25px;color:#e75480;">
+Click the envelope
+</p>
+
+
+</div>
+
+
+
+
+
+<!-- Scene 2 -->
+
+<div id="scene2">
+
+
+<div class="big-heart">
+❤️
+</div>
+
+
+<div class="bear left">
+🧸
+</div>
+
+
+<div class="bear right">
+🧸
+</div>
+
+
+
+<div class="letter">
+
+<div class="middle-heart">
+❤️
+</div>
+
+
+<p class="message">
+
+Hi... ❤️
+<br><br>
+
+I just want you to know something...
+<br><br>
+
+I have a crush on you.
+<br><br>
+
+And I hope this little letter makes you smile.
+<br><br>
+
+Thank you for reading. ❤️
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function openLetter(){
+
+    document.getElementById("scene1").style.display="none";
+
+    document.getElementById("scene2").style.display="block";
+
+}
+
+
+</script>
+
+
+
+</body>
+</html>
